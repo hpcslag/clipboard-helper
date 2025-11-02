@@ -414,10 +414,6 @@ namespace notification_lab
 
         static void PushToStack(string content)
         {
-            // avoid duplicate at the top of stack
-            if (clipboardStack.Count > 0 && clipboardStack[clipboardStack.Count - 1].ToString() == content)
-                return;
-
             clipboardStack.Add(content);
 
             // limit stack size
