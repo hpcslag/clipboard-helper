@@ -1,0 +1,84 @@
+﻿<Window x:Class="notification_lab.NotificationHost"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:notification="clr-namespace:Notification.Wpf.Controls;assembly=Notification.Wpf"
+        Title="NotificationHost"
+        Width="500"
+        Height="400" 
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False">
+
+    <Grid Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Left">
+        <StackPanel VerticalAlignment="Bottom">
+            <!-- pop notification area -->
+            <notification:NotificationArea x:Name="DesktopArea"
+                                           Position="BottomLeft"
+                                           MaxItems="3"/>
+
+            <!-- fixed block -->
+            <Border Background="#66000000"
+                    CornerRadius="10"
+                    Padding="8"
+                    Width="300"
+                    HorizontalAlignment="Left"
+                    Margin="0,0,0,10">
+                <DockPanel LastChildFill="True">
+
+                    <!-- close btn -->
+                    <Button
+                        Margin="0,0,6,0"
+                        DockPanel.Dock="Right"
+                        VerticalAlignment="Center"
+                        FontWeight="Bold"
+                        Background="Transparent"
+                        Foreground="White"
+                        BorderBrush="Transparent"
+                        OverridesDefaultStyle="True" 
+                        Cursor="Hand"
+                        Click="ExitButton_Click">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <!-- cancel button default padding -->
+                                <Grid Background="{TemplateBinding Background}">
+                                    <ContentPresenter 
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        RecognizesAccessKey="True"
+                                        SnapsToDevicePixels="True"
+                                        Margin="0"
+                                    />
+                                </Grid>
+                            </ControlTemplate>
+                        </Button.Template>
+                        <Button.Effect>
+                            <DropShadowEffect Color="Black" 
+                                              BlurRadius="4"
+                                              ShadowDepth="0"
+                                              Opacity="0.8"/>
+                        </Button.Effect>
+                        <Grid>
+                            <TextBlock 
+                               Text="✖"
+                               Foreground="White"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                           />
+                        </Grid>
+                    </Button>
+
+                    <!-- title -->
+                    <TextBlock Text="✂️ Copy Paste Helper: On"
+                               Foreground="White"
+                               FontSize="14"
+                               Opacity="0.9"
+                               VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>
